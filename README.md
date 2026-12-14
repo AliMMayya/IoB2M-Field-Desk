@@ -4,7 +4,8 @@
 **Camera example**
 <img width="2526" height="1424" alt="image" src="https://github.com/user-attachments/assets/561e3e9b-ce74-447d-b8fe-ea160ad51423" />
 **Image offline example**
-<img width="2392" height="1254" alt="image" src="https://github.com/user-attachments/assets/cffc4178-a36a-4b74-b9af-355e147859ba" />
+<img width="2398" height="1254" alt="image" src="https://github.com/user-attachments/assets/d8bfb6f3-cb1a-48c8-9e78-a8af3a8206f6" />
+
 
 **[Open the crack inspection GUI](https://alimmayya.github.io/IoB2M-Field-Desk/)** · **[Open the camera view](https://alimmayya.github.io/IoB2M-Field-Desk/live.html)**
 
