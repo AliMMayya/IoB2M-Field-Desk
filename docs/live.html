@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IoB2M | Crack inspection</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f5;color:#152934;font:15px system-ui;margin:0}main{max-width:1260px;padding:24px 4%;margin:auto}header,.line,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #d5dddd;padding-bottom:18px}h1{font-size:23px;letter-spacing:-.6px;margin:0}strong{font-weight:650}small,.note,figcaption{font-size:13px;color:#50646d}#device{margin-left:auto;background:#deefff;padding:6px 12px;border-radius:22px;color:#164e88;font-size:12px;font-weight:700}.settings,.workspace,.metrics{display:grid;gap:14px;margin:16px 0}.settings{grid-template-columns:1fr 1fr 1.6fr 1fr;align-items:end}.workspace{grid-template-columns:1fr 1fr}button,select,.btn,a{font:inherit;font-weight:550;color:inherit;background:white;border:1px solid #ccd6d9;border-radius:7px;cursor:pointer;text-decoration:none;padding:9px 14px}select{width:100%;margin-top:6px}label{font-size:13px;font-weight:600}button:hover,.btn:hover,a:hover{border-color:#287dd2}button:disabled{cursor:wait;opacity:.6}.primary,[aria-pressed=true]{background:#185cb4;border-color:#185cb4;color:white}figure{margin:0;border:1px solid #d4dede;border-radius:10px;overflow:hidden;background:white}figcaption{padding:9px 14px;display:flex;align-items:center;justify-content:space-between;min-height:51px}figcaption strong{color:#152934}.pane{height:clamp(250px,43vh,520px);background:#14242d;display:grid;place-items:center;color:#c0cdd3;position:relative;text-align:center;overflow:hidden}.pane img,.pane video{height:100%;width:100%;position:absolute;object-fit:contain;background:#14242d}.tabs{gap:0}.tabs button{font-size:12px;padding:6px 9px;border-radius:0}.tabs button:first-child{border-radius:6px 0 0 6px}.tabs button:last-child{border-radius:0 6px 6px 0}#status{font-size:13px;margin-left:auto;color:#275962}.metrics{grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid #d4dede;padding:16px;border-radius:10px}b{display:block;margin-top:4px;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.note{line-height:1.55}a{font-size:13px}#file{max-width:240px}#pair{margin:6px 0 18px} [hidden]{display:none!important} @media(max-width:760px){.settings,.metrics{grid-template-columns:1fr 1fr}.workspace{grid-template-columns:1fr}.pane{height:315px}.tabs button{padding:5px}main{padding:16px}.line{gap:7px}}
+</style>
+<main><header><a href="index.html">Inspection desk</a><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#185cb4"/><path d="M23 3L14 17 21 18 12 33M16 26L25 23 29 16" fill="none" stroke="#fff" stroke-width="2.5"/></svg><h1>IoB2M <span style="font-weight:400">/ Crack inspection</span></h1><span id="device">LOCAL</span></header>
+<section class="settings"><label>Training dataset<select id="ds"></select></label><label>Training seed<select id="seed"></select></label><label>Segmentation model<select id="method"></select></label><label>Decision threshold<select id="tau"></select></label></section>
+<div id="pair" class="note"></div>
+<div class="line"><label for="file" class="btn primary">Open image</label><input hidden type="file" accept="image/jpeg,image/png,image/bmp,image/webp" id="file"><button id="camera">Start camera</button><button id="run" hidden>Run again</button><div id="status" role="status">Choose an image or start the camera.</div></div>
+<section class="workspace"><figure><figcaption><strong>Input</strong><span id="size"></span></figcaption><div class="pane" id="drop">Drop an image here<img id="source" hidden alt="Original"><video id="video" muted autoplay playsinline hidden></video></div></figure><figure><figcaption><strong>Prediction</strong><div class="tabs"><button data-tab="overlay" aria-pressed="true">Overlay</button><button data-tab="mask">Mask</button><button data-tab="prob">Score</button></div></figcaption><div class="pane">Awaiting prediction<img id="output" alt="Predicted cracks" hidden></div></figure></section>
+<div class="metrics"><div><small>Crack area · model grid</small><b id="area">—</b></div><div><small>Inference + fusion</small><b id="modelTime">—</b></div><div><small>Browser processing</small><b id="total">—</b></div><div><small>Frame to result</small><b id="round">—</b></div></div>
+<div class="line" id="save" hidden><a id="saveMask">Mask · 448 px</a><a id="native">Mask · input size</a><a id="saveOverlay">Overlay</a><a id="saveScore">Score map</a><a id="meta">Run details</a></div>
+<p class="note">The orange overlay marks predicted cracks. Scores are model outputs, not calibrated probabilities. Input-size masks use nearest-neighbor resizing. Area is a pixel fraction, not a physical measurement. Camera frames are processed one at a time. Stop to save the last result. Images stay on this computer.</p>
+<p class="note">Research prototype · Verify predictions visually, especially thin branches and low-contrast regions. No structural safety assessment.</p></main>
+<script src="static/browser.js"></script>
+<script>
+const $=s=>document.getElementById(s),statusMsg=t=>$('status').textContent=t;
+let options,selected,tab='overlay',data=null,blob=null,stream=null,generation=0,busy=false,again=false,preview,details;
+const menu=(id,items,prev)=>{const sel=$(id);sel.replaceChildren(...items.map(([v,t])=>new Option(t,v)));if(items.some(x=>x[0]==prev))sel.value=prev};
+const distinct=a=>[...new Set(a)].map(x=>[x,x]);
+function clearResult(){data=null;$('output').hidden=$('save').hidden=true;for(let i of ['area','modelTime','total','round'])$(i).textContent='—'}
+function update(level){
+ const old=selected?.method, entries=Object.entries(options);
+ if(level===0)menu('ds',distinct(entries.map(([,x])=>x.ds)));
+ const available=entries.filter(([,x])=>x.ds===$('ds').value);
+ if(level<=1)menu('seed',distinct(available.map(([,x])=>String(x.seed))),$('seed').value);
+ const subset=available.filter(([,x])=>x.seed==$('seed').value);
+ if(level<=2)menu('method',subset.map(([k,x])=>[k,x.label]),subset.find(([,x])=>x.method===old)?.[0]);
+ selected=options[$('method').value];menu('tau',[['default','Validation default · '+selected.tau.toFixed(3)],...Array.from({length:21},(_,i)=>[(i/20).toFixed(2),(i/20).toFixed(2)])]);
+ $('pair').textContent=selected.names.join(' + ')+'   ·   Adjustable threshold   ·   448 × 448 RGB';
+ generation++; clearResult(); if(blob||stream)infer()
+}
+function show(){if(!data)return;$('output').src=data[tab];$('output').hidden=false}
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;for(const v of document.querySelectorAll('[data-tab]'))v.setAttribute('aria-pressed',v===b);show()};
+function stop(){generation++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('video').srcObject=null;$('video').hidden=true;$('camera').textContent='Start camera';$('save').hidden=!data;statusMsg('Camera stopped.')}
+function load(f){if(!f||!options)return;stop();clearResult();blob=f;if(preview)URL.revokeObjectURL(preview);$('source').src=preview=URL.createObjectURL(f);$('source').hidden=false;$('run').hidden=false;infer()}
+$('file').onchange=e=>{load(e.target.files[0]);e.target.value=''};$('run').onclick=()=>infer();
+$('drop').ondragover=e=>e.preventDefault();$('drop').ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0])};
+$('camera').onclick=async()=>{if(stream){stop();return}try{const token=++generation;let s=await navigator.mediaDevices.getUserMedia({video:true,audio:false});if(token!==generation){s.getTracks().forEach(t=>t.stop());return}
+ stream=s;blob=null;clearResult();$('run').hidden=$('source').hidden=true;const v=$('video');v.srcObject=s;v.hidden=false;await v.play();$('camera').textContent='Stop camera';infer()
+ }catch(e){stop();statusMsg('Camera unavailable. Check permission or open a file.')}};
+async function infer(){
+ if(busy){again=true;return}if(!blob&&!stream)return;busy=true;again=false;const token=generation, id=$('method').value;
+ try{
+ let input=blob;
+ if(stream){const v=$('video'),c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);input=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',.95));}
+ if(!input||token!==generation)return;
+ statusMsg('Segmenting…');const start=performance.now();
+ const r=await BrowserDesk.request('/segment?id='+id+'&threshold='+encodeURIComponent($('tau').value),{body:input});if(token!==generation)return;
+ const elapsed=performance.now()-start;data=r;show();
+ $('size').textContent=r.width+' × '+r.height;$('area').textContent=r.area.toFixed(2)+'%';$('total').textContent=Math.round(r.pipeline_ms)+' ms';$('modelTime').textContent=Math.round(r.inference_ms)+' ms';$('round').textContent=Math.round(elapsed)+' ms';
+ const name=selected.ds+'-s'+selected.seed+'-'+selected.label.split(' ')[0];
+ for(const [key,field] of [['saveMask','mask'],['saveOverlay','overlay'],['saveScore','prob'],['native','native']]){$(key).hidden=!r[field];$(key).download=name+'-'+field+'.png';$(key).href=r[field]||''}
+ const {overlay,prob,native,mask,...log}=r;if(details)URL.revokeObjectURL(details);$('meta').href=details=URL.createObjectURL(new Blob([JSON.stringify({...log,roundtrip_ms:elapsed},null,2)],{type:'application/json'}));$('meta').download=name+'.json';$('save').hidden=!!stream;statusMsg(stream?'Live · '+(1000/elapsed).toFixed(1)+' requests/s':'Prediction ready')
+ }catch(e){if(token===generation){if(stream)stop();clearResult();statusMsg(e.message)}}finally{busy=false;if(again||stream)requestAnimationFrame(infer)}
+}
+$('tau').onchange=()=>{generation++;clearResult();infer()};
+BrowserDesk.request('/profiles').then(r=>{options=r.options;$('device').textContent='LOCAL  /  '+r.device.toUpperCase();if(!Object.keys(options).length)throw Error('No checkpoints');update(0);['ds','seed','method'].forEach((id,i)=>$(id).onchange=()=>update(i+1))}).catch(()=>statusMsg('Could not load the model list. Refresh the page.'))
+</script></html>

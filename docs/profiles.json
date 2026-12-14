@@ -1,0 +1,1539 @@
+{
+ "options": {
+  "0": {
+   "method": "residual_pair",
+   "label": "IoB2M with residual fusion",
+   "ds": "DeepCrack",
+   "seed": 0,
+   "names": [
+    "efficientnetb0",
+    "mit_b0"
+   ],
+   "tau": 0.24,
+   "head": "DeepCrack-0-residual_pair"
+  },
+  "1": {
+   "method": "residual_single",
+   "label": "Single-network residual control",
+   "ds": "DeepCrack",
+   "seed": 0,
+   "names": [
+    "efficientnetb0"
+   ],
+   "tau": 0.22,
+   "head": "DeepCrack-0-residual_single"
+  },
+  "2": {
+   "method": "minimum",
+   "label": "IoB2M \u00b7 minimum",
+   "ds": "DeepCrack",
+   "seed": 0,
+   "names": [
+    "efficientnetb0",
+    "mit_b0"
+   ],
+   "tau": 0.04
+  },
+  "3": {
+   "method": "mean",
+   "label": "Same pair \u00b7 mean",
+   "ds": "DeepCrack",
+   "seed": 0,
+   "names": [
+    "efficientnetb0",
+    "mit_b0"
+   ],
+   "tau": 0.5
+  },
+  "4": {
+   "method": "pair_pixel",
+   "label": "IoB2M with pixelwise logistic fusion",
+   "ds": "DeepCrack",
+   "seed": 0,
+   "names": [
+    "efficientnetb0",
+    "mit_b0"
+   ],
+   "tau": 0.9294117647058824,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement"
+    ],
+    "weights": [
+     -7.326994725262214,
+     1.4761008214773104,
+     -5.277048841459107,
+     0.9650081584721678,
+     -5.665379837900199
+    ],
+    "bias": 11.202037572183945,
+    "pair": [
+     "efficientnetb0",
+     "mit_b0"
+    ],
+    "cutoff": 237,
+    "calibration_dice": 0.868554130850998
+   }
+  },
+  "5": {
+   "method": "pair_spatial",
+   "label": "IoB2M logistic + local means",
+   "ds": "DeepCrack",
+   "seed": 0,
+   "names": [
+    "efficientnetb0",
+    "mit_b0"
+   ],
+   "tau": 0.9803921568627451,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement",
+     "0mean3",
+     "0mean9",
+     "1mean3",
+     "1mean9"
+    ],
+    "weights": [
+     -2.1163174032651337,
+     0.6392569343835596,
+     -1.9323978079579995,
+     0.25639051237279475,
+     -4.8581788149309935,
+     0.1151320283812915,
+     6.846260259874977,
+     3.7504441452527524,
+     2.683787556664398
+    ],
+    "bias": 1.922409786296902,
+    "pair": [
+     "efficientnetb0",
+     "mit_b0"
+    ],
+    "cutoff": 250,
+    "calibration_dice": 0.8672192702148482
+   }
+  },
+  "6": {
+   "method": "pair_image",
+   "label": "IoB2M logistic + local means and contrast",
+   "ds": "DeepCrack",
+   "seed": 0,
+   "names": [
+    "efficientnetb0",
+    "mit_b0"
+   ],
+   "tau": 0.9686274509803922,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement",
+     "0mean3",
+     "0mean9",
+     "1mean3",
+     "1mean9",
+     "dark5",
+     "dark15"
+    ],
+    "weights": [
+     -1.6625210678992637,
+     0.4534949526338696,
+     -1.4262095415152443,
+     0.18038121339359578,
+     -3.719683729704051,
+     -0.41218373829570487,
+     8.397762420407602,
+     2.437848228755592,
+     3.943356074193035,
+     -0.9870592653865597,
+     1.480377984370723
+    ],
+    "bias": 0.17166659223923186,
+    "pair": [
+     "efficientnetb0",
+     "mit_b0"
+    ],
+    "cutoff": 247,
+    "calibration_dice": 0.8671093094938623
+   }
+  },
+  "7": {
+   "method": "single_image",
+   "label": "Single-network logistic control",
+   "ds": "DeepCrack",
+   "seed": 0,
+   "names": [
+    "efficientnetb0"
+   ],
+   "tau": 0.9686274509803922,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "0mean3",
+     "0mean9",
+     "dark5",
+     "dark15"
+    ],
+    "weights": [
+     -4.017029479459054,
+     0.4429656327026255,
+     1.4053331072743167,
+     12.282005303122148,
+     -1.1219972426383873,
+     1.693513903818975
+    ],
+    "bias": -0.721323125836452,
+    "pair": [
+     "efficientnetb0",
+     "mit_b0"
+    ],
+    "cutoff": 247,
+    "calibration_dice": 0.8669452842659658
+   }
+  },
+  "8": {
+   "method": "efficientnetb0",
+   "label": "EfficientNetB0",
+   "ds": "DeepCrack",
+   "seed": 0,
+   "names": [
+    "efficientnetb0"
+   ],
+   "tau": 0.32
+  },
+  "9": {
+   "method": "mit_b0",
+   "label": "MiT-B0",
+   "ds": "DeepCrack",
+   "seed": 0,
+   "names": [
+    "mit_b0"
+   ],
+   "tau": 0.52
+  },
+  "10": {
+   "method": "residual_pair",
+   "label": "IoB2M with residual fusion",
+   "ds": "DeepCrack",
+   "seed": 1,
+   "names": [
+    "efficientnetb0",
+    "mit_b0"
+   ],
+   "tau": 0.56,
+   "head": "DeepCrack-1-residual_pair"
+  },
+  "11": {
+   "method": "residual_single",
+   "label": "Single-network residual control",
+   "ds": "DeepCrack",
+   "seed": 1,
+   "names": [
+    "efficientnetb0"
+   ],
+   "tau": 0.32,
+   "head": "DeepCrack-1-residual_single"
+  },
+  "12": {
+   "method": "minimum",
+   "label": "IoB2M \u00b7 minimum",
+   "ds": "DeepCrack",
+   "seed": 1,
+   "names": [
+    "efficientnetb0",
+    "mit_b0"
+   ],
+   "tau": 0.01
+  },
+  "13": {
+   "method": "mean",
+   "label": "Same pair \u00b7 mean",
+   "ds": "DeepCrack",
+   "seed": 1,
+   "names": [
+    "efficientnetb0",
+    "mit_b0"
+   ],
+   "tau": 0.5
+  },
+  "14": {
+   "method": "pair_pixel",
+   "label": "IoB2M with pixelwise logistic fusion",
+   "ds": "DeepCrack",
+   "seed": 1,
+   "names": [
+    "efficientnetb0",
+    "mit_b0"
+   ],
+   "tau": 0.9803921568627451,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement"
+    ],
+    "weights": [
+     -7.070573972438929,
+     1.4449666520052533,
+     -5.586648181602472,
+     1.0509745030234399,
+     -6.105923046910212
+    ],
+    "bias": 11.480990344150044,
+    "pair": [
+     "efficientnetb0",
+     "mit_b0"
+    ],
+    "cutoff": 250,
+    "calibration_dice": 0.8702089165491694
+   }
+  },
+  "15": {
+   "method": "pair_spatial",
+   "label": "IoB2M logistic + local means",
+   "ds": "DeepCrack",
+   "seed": 1,
+   "names": [
+    "efficientnetb0",
+    "mit_b0"
+   ],
+   "tau": 0.9803921568627451,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement",
+     "0mean3",
+     "0mean9",
+     "1mean3",
+     "1mean9"
+    ],
+    "weights": [
+     -2.602363502538604,
+     0.6309754230134378,
+     -2.1315976022322705,
+     0.2968195250845632,
+     -4.599737955647423,
+     2.100761613063669,
+     3.448174811305962,
+     1.8510289628447854,
+     6.114470127839814
+    ],
+    "bias": 2.0837045670769268,
+    "pair": [
+     "efficientnetb0",
+     "mit_b0"
+    ],
+    "cutoff": 250,
+    "calibration_dice": 0.8648589139117818
+   }
+  },
+  "16": {
+   "method": "pair_image",
+   "label": "IoB2M logistic + local means and contrast",
+   "ds": "DeepCrack",
+   "seed": 1,
+   "names": [
+    "efficientnetb0",
+    "mit_b0"
+   ],
+   "tau": 0.9803921568627451,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement",
+     "0mean3",
+     "0mean9",
+     "1mean3",
+     "1mean9",
+     "dark5",
+     "dark15"
+    ],
+    "weights": [
+     -1.75756786904846,
+     0.43160412232781753,
+     -1.538830257434064,
+     0.21502362564512134,
+     -3.7175902852305582,
+     1.5955948021741433,
+     5.0234518271913355,
+     0.4510232293313014,
+     7.518887297235246,
+     -0.9889933629829525,
+     1.510046022560711
+    ],
+    "bias": 0.20740743504452372,
+    "pair": [
+     "efficientnetb0",
+     "mit_b0"
+    ],
+    "cutoff": 250,
+    "calibration_dice": 0.865947889572462
+   }
+  },
+  "17": {
+   "method": "single_image",
+   "label": "Single-network logistic control",
+   "ds": "DeepCrack",
+   "seed": 1,
+   "names": [
+    "efficientnetb0"
+   ],
+   "tau": 0.9803921568627451,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "0mean3",
+     "0mean9",
+     "dark5",
+     "dark15"
+    ],
+    "weights": [
+     -4.118295780268235,
+     0.43337990828857137,
+     1.782268673780608,
+     11.894113001772235,
+     -1.1480779384352018,
+     1.7210119384742186
+    ],
+    "bias": -0.6307171503353454,
+    "pair": [
+     "efficientnetb0",
+     "mit_b0"
+    ],
+    "cutoff": 250,
+    "calibration_dice": 0.8692505063275084
+   }
+  },
+  "18": {
+   "method": "efficientnetb0",
+   "label": "EfficientNetB0",
+   "ds": "DeepCrack",
+   "seed": 1,
+   "names": [
+    "efficientnetb0"
+   ],
+   "tau": 0.2
+  },
+  "19": {
+   "method": "mit_b0",
+   "label": "MiT-B0",
+   "ds": "DeepCrack",
+   "seed": 1,
+   "names": [
+    "mit_b0"
+   ],
+   "tau": 0.8
+  },
+  "20": {
+   "method": "residual_pair",
+   "label": "IoB2M with residual fusion",
+   "ds": "DeepCrack",
+   "seed": 2,
+   "names": [
+    "efficientnetb0",
+    "mobilenetv2"
+   ],
+   "tau": 0.4,
+   "head": "DeepCrack-2-residual_pair"
+  },
+  "21": {
+   "method": "residual_single",
+   "label": "Single-network residual control",
+   "ds": "DeepCrack",
+   "seed": 2,
+   "names": [
+    "efficientnetb0"
+   ],
+   "tau": 0.29,
+   "head": "DeepCrack-2-residual_single"
+  },
+  "22": {
+   "method": "minimum",
+   "label": "IoB2M \u00b7 minimum",
+   "ds": "DeepCrack",
+   "seed": 2,
+   "names": [
+    "efficientnetb0",
+    "mobilenetv2"
+   ],
+   "tau": 0.14
+  },
+  "23": {
+   "method": "mean",
+   "label": "Same pair \u00b7 mean",
+   "ds": "DeepCrack",
+   "seed": 2,
+   "names": [
+    "efficientnetb0",
+    "mobilenetv2"
+   ],
+   "tau": 0.51
+  },
+  "24": {
+   "method": "pair_pixel",
+   "label": "IoB2M with pixelwise logistic fusion",
+   "ds": "DeepCrack",
+   "seed": 2,
+   "names": [
+    "efficientnetb0",
+    "mobilenetv2"
+   ],
+   "tau": 0.9098039215686274,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement"
+    ],
+    "weights": [
+     -7.9276184122806574,
+     1.4260874934287806,
+     -5.8873949950668365,
+     0.9199453118485835,
+     -3.2777486764632022
+    ],
+    "bias": 10.688256348479511,
+    "pair": [
+     "efficientnetb0",
+     "mobilenetv2"
+    ],
+    "cutoff": 232,
+    "calibration_dice": 0.8729455721941077
+   }
+  },
+  "25": {
+   "method": "pair_spatial",
+   "label": "IoB2M logistic + local means",
+   "ds": "DeepCrack",
+   "seed": 2,
+   "names": [
+    "efficientnetb0",
+    "mobilenetv2"
+   ],
+   "tau": 0.9607843137254902,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement",
+     "0mean3",
+     "0mean9",
+     "1mean3",
+     "1mean9"
+    ],
+    "weights": [
+     -3.5853025028472305,
+     0.5067554320175245,
+     -1.1481551350643657,
+     0.23887218947285505,
+     -2.9713746181740865,
+     0.6658021404925885,
+     10.656381932188346,
+     4.250747540949689,
+     -2.0995477865745813
+    ],
+    "bias": 1.0948605211406663,
+    "pair": [
+     "efficientnetb0",
+     "mobilenetv2"
+    ],
+    "cutoff": 245,
+    "calibration_dice": 0.8692905549967134
+   }
+  },
+  "26": {
+   "method": "pair_image",
+   "label": "IoB2M logistic + local means and contrast",
+   "ds": "DeepCrack",
+   "seed": 2,
+   "names": [
+    "efficientnetb0",
+    "mobilenetv2"
+   ],
+   "tau": 0.9607843137254902,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement",
+     "0mean3",
+     "0mean9",
+     "1mean3",
+     "1mean9",
+     "dark5",
+     "dark15"
+    ],
+    "weights": [
+     -2.9117375334686812,
+     0.34561147422782296,
+     -0.7547351741609202,
+     0.12654927722959014,
+     -1.8883408252785652,
+     0.007073613147518182,
+     11.68365138188461,
+     3.0904175555433278,
+     0.04683684833447578,
+     -1.0513372696776548,
+     1.617392978203653
+    ],
+    "bias": -0.7916041590053848,
+    "pair": [
+     "efficientnetb0",
+     "mobilenetv2"
+    ],
+    "cutoff": 245,
+    "calibration_dice": 0.8699056319652269
+   }
+  },
+  "27": {
+   "method": "single_image",
+   "label": "Single-network logistic control",
+   "ds": "DeepCrack",
+   "seed": 2,
+   "names": [
+    "efficientnetb0"
+   ],
+   "tau": 0.9686274509803922,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "0mean3",
+     "0mean9",
+     "dark5",
+     "dark15"
+    ],
+    "weights": [
+     -4.6593886391779575,
+     0.43766756370184906,
+     2.2481594092170636,
+     12.074199258451728,
+     -1.134376823892592,
+     1.739227189029046
+    ],
+    "bias": -0.8817053012918304,
+    "pair": [
+     "efficientnetb0",
+     "mobilenetv2"
+    ],
+    "cutoff": 247,
+    "calibration_dice": 0.870250473747963
+   }
+  },
+  "28": {
+   "method": "efficientnetb0",
+   "label": "EfficientNetB0",
+   "ds": "DeepCrack",
+   "seed": 2,
+   "names": [
+    "efficientnetb0"
+   ],
+   "tau": 0.74
+  },
+  "29": {
+   "method": "mobilenetv2",
+   "label": "MobileNetV2",
+   "ds": "DeepCrack",
+   "seed": 2,
+   "names": [
+    "mobilenetv2"
+   ],
+   "tau": 0.5
+  },
+  "30": {
+   "method": "residual_pair",
+   "label": "IoB2M with residual fusion",
+   "ds": "Rissbilder",
+   "seed": 0,
+   "names": [
+    "mobilenetv2",
+    "efficientnetb0"
+   ],
+   "tau": 0.41,
+   "head": "Rissbilder-0-residual_pair"
+  },
+  "31": {
+   "method": "residual_single",
+   "label": "Single-network residual control",
+   "ds": "Rissbilder",
+   "seed": 0,
+   "names": [
+    "mobilenetv2"
+   ],
+   "tau": 0.48,
+   "head": "Rissbilder-0-residual_single"
+  },
+  "32": {
+   "method": "minimum",
+   "label": "IoB2M \u00b7 minimum",
+   "ds": "Rissbilder",
+   "seed": 0,
+   "names": [
+    "mobilenetv2",
+    "efficientnetb0"
+   ],
+   "tau": 0.01
+  },
+  "33": {
+   "method": "mean",
+   "label": "Same pair \u00b7 mean",
+   "ds": "Rissbilder",
+   "seed": 0,
+   "names": [
+    "mobilenetv2",
+    "efficientnetb0"
+   ],
+   "tau": 0.5
+  },
+  "34": {
+   "method": "pair_pixel",
+   "label": "IoB2M with pixelwise logistic fusion",
+   "ds": "Rissbilder",
+   "seed": 0,
+   "names": [
+    "mobilenetv2",
+    "efficientnetb0"
+   ],
+   "tau": 0.8392156862745098,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement"
+    ],
+    "weights": [
+     -5.66570796630743,
+     1.0653093358782544,
+     -5.013571839920211,
+     0.9826585975952228,
+     -5.79766728751373
+    ],
+    "bias": 9.665549540197643,
+    "pair": [
+     "mobilenetv2",
+     "efficientnetb0"
+    ],
+    "cutoff": 214,
+    "calibration_dice": 0.686779111897593
+   }
+  },
+  "35": {
+   "method": "pair_spatial",
+   "label": "IoB2M logistic + local means",
+   "ds": "Rissbilder",
+   "seed": 0,
+   "names": [
+    "mobilenetv2",
+    "efficientnetb0"
+   ],
+   "tau": 0.9490196078431372,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement",
+     "0mean3",
+     "0mean9",
+     "1mean3",
+     "1mean9"
+    ],
+    "weights": [
+     -0.44692038305866905,
+     0.2833738553639563,
+     -0.13104265879225116,
+     0.24354766666135477,
+     -3.873829476978333,
+     -2.4115453679612955,
+     6.601191918904802,
+     -2.632408866827052,
+     7.5341231240234
+    ],
+    "bias": 0.5947415998232549,
+    "pair": [
+     "mobilenetv2",
+     "efficientnetb0"
+    ],
+    "cutoff": 242,
+    "calibration_dice": 0.6747967792517292
+   }
+  },
+  "36": {
+   "method": "pair_image",
+   "label": "IoB2M logistic + local means and contrast",
+   "ds": "Rissbilder",
+   "seed": 0,
+   "names": [
+    "mobilenetv2",
+    "efficientnetb0"
+   ],
+   "tau": 0.9490196078431372,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement",
+     "0mean3",
+     "0mean9",
+     "1mean3",
+     "1mean9",
+     "dark5",
+     "dark15"
+    ],
+    "weights": [
+     -0.4665494785470671,
+     0.28589384296291753,
+     -0.1446959623404891,
+     0.2456862360215217,
+     -3.8865688953831232,
+     -2.3848015869956893,
+     6.5595149415331875,
+     -2.6033188722302625,
+     7.4993856659021105,
+     0.1217976134318588,
+     -0.10479437129395108
+    ],
+    "bias": 0.6190152104261754,
+    "pair": [
+     "mobilenetv2",
+     "efficientnetb0"
+    ],
+    "cutoff": 242,
+    "calibration_dice": 0.6748501004528283
+   }
+  },
+  "37": {
+   "method": "single_image",
+   "label": "Single-network logistic control",
+   "ds": "Rissbilder",
+   "seed": 0,
+   "names": [
+    "mobilenetv2"
+   ],
+   "tau": 0.9490196078431372,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "0mean3",
+     "0mean9",
+     "dark5",
+     "dark15"
+    ],
+    "weights": [
+     -1.8797496385040933,
+     0.290520762345513,
+     -4.5168114028870185,
+     13.560839863812124,
+     0.06495542530830478,
+     -0.03267437863008555
+    ],
+    "bias": -0.6086088459718746,
+    "pair": [
+     "mobilenetv2",
+     "efficientnetb0"
+    ],
+    "cutoff": 242,
+    "calibration_dice": 0.6729582082467638
+   }
+  },
+  "38": {
+   "method": "mobilenetv2",
+   "label": "MobileNetV2",
+   "ds": "Rissbilder",
+   "seed": 0,
+   "names": [
+    "mobilenetv2"
+   ],
+   "tau": 0.5
+  },
+  "39": {
+   "method": "efficientnetb0",
+   "label": "EfficientNetB0",
+   "ds": "Rissbilder",
+   "seed": 0,
+   "names": [
+    "efficientnetb0"
+   ],
+   "tau": 0.54
+  },
+  "40": {
+   "method": "residual_pair",
+   "label": "IoB2M with residual fusion",
+   "ds": "Rissbilder",
+   "seed": 1,
+   "names": [
+    "mobilenetv2",
+    "efficientnetb0"
+   ],
+   "tau": 0.31,
+   "head": "Rissbilder-1-residual_pair"
+  },
+  "41": {
+   "method": "residual_single",
+   "label": "Single-network residual control",
+   "ds": "Rissbilder",
+   "seed": 1,
+   "names": [
+    "mobilenetv2"
+   ],
+   "tau": 0.24,
+   "head": "Rissbilder-1-residual_single"
+  },
+  "42": {
+   "method": "minimum",
+   "label": "IoB2M \u00b7 minimum",
+   "ds": "Rissbilder",
+   "seed": 1,
+   "names": [
+    "mobilenetv2",
+    "efficientnetb0"
+   ],
+   "tau": 0.02
+  },
+  "43": {
+   "method": "mean",
+   "label": "Same pair \u00b7 mean",
+   "ds": "Rissbilder",
+   "seed": 1,
+   "names": [
+    "mobilenetv2",
+    "efficientnetb0"
+   ],
+   "tau": 0.51
+  },
+  "44": {
+   "method": "pair_pixel",
+   "label": "IoB2M with pixelwise logistic fusion",
+   "ds": "Rissbilder",
+   "seed": 1,
+   "names": [
+    "mobilenetv2",
+    "efficientnetb0"
+   ],
+   "tau": 0.7411764705882353,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement"
+    ],
+    "weights": [
+     -5.213037922568931,
+     1.011262118926749,
+     -5.47100020386637,
+     1.0156956034012412,
+     -5.5584893877692
+    ],
+    "bias": 9.543180916393943,
+    "pair": [
+     "mobilenetv2",
+     "efficientnetb0"
+    ],
+    "cutoff": 189,
+    "calibration_dice": 0.6904506130093397
+   }
+  },
+  "45": {
+   "method": "pair_spatial",
+   "label": "IoB2M logistic + local means",
+   "ds": "Rissbilder",
+   "seed": 1,
+   "names": [
+    "mobilenetv2",
+    "efficientnetb0"
+   ],
+   "tau": 0.9490196078431372,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement",
+     "0mean3",
+     "0mean9",
+     "1mean3",
+     "1mean9"
+    ],
+    "weights": [
+     -0.23267939915470592,
+     0.2827834411923799,
+     -0.35020111251634023,
+     0.22279154540705579,
+     -3.5917635603802793,
+     -2.593813564616941,
+     5.993986402932183,
+     -2.3568661561166198,
+     7.978530982096533
+    ],
+    "bias": 0.4766629384606227,
+    "pair": [
+     "mobilenetv2",
+     "efficientnetb0"
+    ],
+    "cutoff": 242,
+    "calibration_dice": 0.6767366231622495
+   }
+  },
+  "46": {
+   "method": "pair_image",
+   "label": "IoB2M logistic + local means and contrast",
+   "ds": "Rissbilder",
+   "seed": 1,
+   "names": [
+    "mobilenetv2",
+    "efficientnetb0"
+   ],
+   "tau": 0.9490196078431372,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement",
+     "0mean3",
+     "0mean9",
+     "1mean3",
+     "1mean9",
+     "dark5",
+     "dark15"
+    ],
+    "weights": [
+     -0.25260062211576906,
+     0.2853643291590725,
+     -0.3672404951887066,
+     0.22500592008039222,
+     -3.6022108721350277,
+     -2.56833004358106,
+     5.955347581824343,
+     -2.336078072990515,
+     7.952091901599125,
+     0.10595803469844957,
+     -0.08858636861881025
+    ],
+    "bias": 0.5020176733901769,
+    "pair": [
+     "mobilenetv2",
+     "efficientnetb0"
+    ],
+    "cutoff": 242,
+    "calibration_dice": 0.6767427337650761
+   }
+  },
+  "47": {
+   "method": "single_image",
+   "label": "Single-network logistic control",
+   "ds": "Rissbilder",
+   "seed": 1,
+   "names": [
+    "mobilenetv2"
+   ],
+   "tau": 0.9490196078431372,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "0mean3",
+     "0mean9",
+     "dark5",
+     "dark15"
+    ],
+    "weights": [
+     -1.8947142918861963,
+     0.29471938713878904,
+     -4.438330889419739,
+     13.404484961078492,
+     0.02869551523314931,
+     0.003167015512493989
+    ],
+    "bias": -0.5654833000508462,
+    "pair": [
+     "mobilenetv2",
+     "efficientnetb0"
+    ],
+    "cutoff": 242,
+    "calibration_dice": 0.6747945266193567
+   }
+  },
+  "48": {
+   "method": "mobilenetv2",
+   "label": "MobileNetV2",
+   "ds": "Rissbilder",
+   "seed": 1,
+   "names": [
+    "mobilenetv2"
+   ],
+   "tau": 0.12
+  },
+  "49": {
+   "method": "efficientnetb0",
+   "label": "EfficientNetB0",
+   "ds": "Rissbilder",
+   "seed": 1,
+   "names": [
+    "efficientnetb0"
+   ],
+   "tau": 0.5800000000000001
+  },
+  "50": {
+   "method": "residual_pair",
+   "label": "IoB2M with residual fusion",
+   "ds": "Rissbilder",
+   "seed": 2,
+   "names": [
+    "vgg16",
+    "mobilenetv2"
+   ],
+   "tau": 0.39,
+   "head": "Rissbilder-2-residual_pair"
+  },
+  "51": {
+   "method": "residual_single",
+   "label": "Single-network residual control",
+   "ds": "Rissbilder",
+   "seed": 2,
+   "names": [
+    "vgg16"
+   ],
+   "tau": 0.23,
+   "head": "Rissbilder-2-residual_single"
+  },
+  "52": {
+   "method": "minimum",
+   "label": "IoB2M \u00b7 minimum",
+   "ds": "Rissbilder",
+   "seed": 2,
+   "names": [
+    "vgg16",
+    "mobilenetv2"
+   ],
+   "tau": 0.01
+  },
+  "53": {
+   "method": "mean",
+   "label": "Same pair \u00b7 mean",
+   "ds": "Rissbilder",
+   "seed": 2,
+   "names": [
+    "vgg16",
+    "mobilenetv2"
+   ],
+   "tau": 0.49
+  },
+  "54": {
+   "method": "pair_pixel",
+   "label": "IoB2M with pixelwise logistic fusion",
+   "ds": "Rissbilder",
+   "seed": 2,
+   "names": [
+    "vgg16",
+    "mobilenetv2"
+   ],
+   "tau": 0.8588235294117647,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement"
+    ],
+    "weights": [
+     -6.3100059935350234,
+     1.1116672688397398,
+     -4.676966376638554,
+     0.9534826106231767,
+     -5.719244050272243
+    ],
+    "bias": 9.757440481308153,
+    "pair": [
+     "vgg16",
+     "mobilenetv2"
+    ],
+    "cutoff": 219,
+    "calibration_dice": 0.6878568396996533
+   }
+  },
+  "55": {
+   "method": "pair_spatial",
+   "label": "IoB2M logistic + local means",
+   "ds": "Rissbilder",
+   "seed": 2,
+   "names": [
+    "vgg16",
+    "mobilenetv2"
+   ],
+   "tau": 0.9490196078431372,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement",
+     "0mean3",
+     "0mean9",
+     "1mean3",
+     "1mean9"
+    ],
+    "weights": [
+     -1.0317158749284285,
+     0.32455123190344515,
+     -0.20502333907761014,
+     0.28511237261029426,
+     -4.089952902370175,
+     -2.6508852820588378,
+     7.461645866739103,
+     -2.3678287583170654,
+     6.613345044769716
+    ],
+    "bias": 1.0404717169112898,
+    "pair": [
+     "vgg16",
+     "mobilenetv2"
+    ],
+    "cutoff": 242,
+    "calibration_dice": 0.6742710982359701
+   }
+  },
+  "56": {
+   "method": "pair_image",
+   "label": "IoB2M logistic + local means and contrast",
+   "ds": "Rissbilder",
+   "seed": 2,
+   "names": [
+    "vgg16",
+    "mobilenetv2"
+   ],
+   "tau": 0.9490196078431372,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "1p",
+     "1logit",
+     "agreement",
+     "0mean3",
+     "0mean9",
+     "1mean3",
+     "1mean9",
+     "dark5",
+     "dark15"
+    ],
+    "weights": [
+     -1.0465424182367633,
+     0.3265104232744301,
+     -0.213908937137089,
+     0.28627859670690803,
+     -4.096638476018493,
+     -2.631123103974727,
+     7.43222112960306,
+     -2.345582975216531,
+     6.586022210581106,
+     0.10063617483757163,
+     -0.07851387807853494
+    ],
+    "bias": 1.0567222714927833,
+    "pair": [
+     "vgg16",
+     "mobilenetv2"
+    ],
+    "cutoff": 242,
+    "calibration_dice": 0.6743110985181324
+   }
+  },
+  "57": {
+   "method": "single_image",
+   "label": "Single-network logistic control",
+   "ds": "Rissbilder",
+   "seed": 2,
+   "names": [
+    "vgg16"
+   ],
+   "tau": 0.9490196078431372,
+   "logistic": {
+    "columns": [
+     "0p",
+     "0logit",
+     "0mean3",
+     "0mean9",
+     "dark5",
+     "dark15"
+    ],
+    "weights": [
+     -2.30744967138028,
+     0.33171955458499564,
+     -4.427931290861622,
+     13.433998878437915,
+     0.06612316535929672,
+     -0.03471755272280987
+    ],
+    "bias": -0.4062485253230724,
+    "pair": [
+     "vgg16",
+     "mobilenetv2"
+    ],
+    "cutoff": 242,
+    "calibration_dice": 0.6718372737389405
+   }
+  },
+  "58": {
+   "method": "vgg16",
+   "label": "VGG16-BN",
+   "ds": "Rissbilder",
+   "seed": 2,
+   "names": [
+    "vgg16"
+   ],
+   "tau": 0.26
+  },
+  "59": {
+   "method": "mobilenetv2",
+   "label": "MobileNetV2",
+   "ds": "Rissbilder",
+   "seed": 2,
+   "names": [
+    "mobilenetv2"
+   ],
+   "tau": 0.42000000000000004
+  },
+  "60": {
+   "method": "efficientnetb0",
+   "label": "EfficientNetB0",
+   "ds": "Rissbilder",
+   "seed": 2,
+   "names": [
+    "efficientnetb0"
+   ],
+   "tau": 0.66
+  }
+ },
+ "assets": {
+  "DeepCrack-0-residual_pair": {
+   "parts": [
+    "models/DeepCrack-0-residual_pair-0.bin"
+   ],
+   "bytes": 1774,
+   "sha256": "e0a240314e5f2ab4d317870093672643d14639b2d9dc6558891f35517b06a9de"
+  },
+  "DeepCrack-0-residual_single": {
+   "parts": [
+    "models/DeepCrack-0-residual_single-0.bin"
+   ],
+   "bytes": 1486,
+   "sha256": "41e7ebddc4c547ac08bfe60a7e63f5ac935b6683a271c731e295fb1a4731ca08"
+  },
+  "DeepCrack-0-efficientnetb0": {
+   "parts": [
+    "models/DeepCrack-0-efficientnetb0-0.bin",
+    "models/DeepCrack-0-efficientnetb0-1.bin"
+   ],
+   "bytes": 23415006,
+   "sha256": "733639f09bbf3a3abfaf1782c40d454af50c2f67c84463db515f2c82040571c5"
+  },
+  "DeepCrack-0-mit_b0": {
+   "parts": [
+    "models/DeepCrack-0-mit_b0-0.bin",
+    "models/DeepCrack-0-mit_b0-1.bin"
+   ],
+   "bytes": 22333038,
+   "sha256": "8f30496671d01fc299e4c2dd2a963d22f1075c8baf4435f067663bb427a3dc55"
+  },
+  "DeepCrack-1-residual_pair": {
+   "parts": [
+    "models/DeepCrack-1-residual_pair-0.bin"
+   ],
+   "bytes": 1774,
+   "sha256": "c9e75ce17825728d8bec5650e3b15a1d5754c9746029f6a6d87d0330b3282408"
+  },
+  "DeepCrack-1-residual_single": {
+   "parts": [
+    "models/DeepCrack-1-residual_single-0.bin"
+   ],
+   "bytes": 1486,
+   "sha256": "f9bbe238b5d4223d2d89d9a3284a68de3cbcf5946ef9aa1cba94917895f47d90"
+  },
+  "DeepCrack-1-efficientnetb0": {
+   "parts": [
+    "models/DeepCrack-1-efficientnetb0-0.bin",
+    "models/DeepCrack-1-efficientnetb0-1.bin"
+   ],
+   "bytes": 23415006,
+   "sha256": "5b6c8076d68f91ca7e1614730c1970f04a7bfd92a2b3a294508f37b3bc6c12a8"
+  },
+  "DeepCrack-1-mit_b0": {
+   "parts": [
+    "models/DeepCrack-1-mit_b0-0.bin",
+    "models/DeepCrack-1-mit_b0-1.bin"
+   ],
+   "bytes": 22333038,
+   "sha256": "60e03856ed208e933c956387c2b5ffbc780e91166beb2c57aa9bbc713da76516"
+  },
+  "DeepCrack-2-residual_pair": {
+   "parts": [
+    "models/DeepCrack-2-residual_pair-0.bin"
+   ],
+   "bytes": 1774,
+   "sha256": "ea4a54ba45eb0afe69187c8832e28b9d896dfcd990bd48352617c1172085d4ce"
+  },
+  "DeepCrack-2-residual_single": {
+   "parts": [
+    "models/DeepCrack-2-residual_single-0.bin"
+   ],
+   "bytes": 1486,
+   "sha256": "3f9e892e37a371524aa426ecf50a8694cfca890be6103b2addec93c64cad285a"
+  },
+  "DeepCrack-2-efficientnetb0": {
+   "parts": [
+    "models/DeepCrack-2-efficientnetb0-0.bin",
+    "models/DeepCrack-2-efficientnetb0-1.bin"
+   ],
+   "bytes": 23415006,
+   "sha256": "0ff60e905d3134d64c26fee8f66ab87fdfb177b5a2ba89a9947ff154b22ca6d7"
+  },
+  "DeepCrack-2-mobilenetv2": {
+   "parts": [
+    "models/DeepCrack-2-mobilenetv2-0.bin",
+    "models/DeepCrack-2-mobilenetv2-1.bin"
+   ],
+   "bytes": 26497140,
+   "sha256": "61a7e9ee465b5d5ad76a39551cac267690e1a14959d738e0caa5836218e5aa4a"
+  },
+  "Rissbilder-0-residual_pair": {
+   "parts": [
+    "models/Rissbilder-0-residual_pair-0.bin"
+   ],
+   "bytes": 1774,
+   "sha256": "dc9255c7c3cb7ebac95df18cc0075a7905c708915b0f6950aa749e43bff865a9"
+  },
+  "Rissbilder-0-residual_single": {
+   "parts": [
+    "models/Rissbilder-0-residual_single-0.bin"
+   ],
+   "bytes": 1486,
+   "sha256": "1b8094fe7570123b1a5b424fdd4f609ea418d626cc2b21cb63797906817f14aa"
+  },
+  "Rissbilder-0-mobilenetv2": {
+   "parts": [
+    "models/Rissbilder-0-mobilenetv2-0.bin",
+    "models/Rissbilder-0-mobilenetv2-1.bin"
+   ],
+   "bytes": 26497140,
+   "sha256": "1cc367525dd26778ac4cefa91cd39dff7667ba6ef1dd0acc49a6f630bc276e3f"
+  },
+  "Rissbilder-0-efficientnetb0": {
+   "parts": [
+    "models/Rissbilder-0-efficientnetb0-0.bin",
+    "models/Rissbilder-0-efficientnetb0-1.bin"
+   ],
+   "bytes": 23415006,
+   "sha256": "3fddb208d81f8eb80725bdde58d25af2eb344af73f4b11e02a96fe6b88bf0a72"
+  },
+  "Rissbilder-1-residual_pair": {
+   "parts": [
+    "models/Rissbilder-1-residual_pair-0.bin"
+   ],
+   "bytes": 1774,
+   "sha256": "cab9698358ec64093c97bb543854b475de38737da99e98e8833518531dc24e7a"
+  },
+  "Rissbilder-1-residual_single": {
+   "parts": [
+    "models/Rissbilder-1-residual_single-0.bin"
+   ],
+   "bytes": 1486,
+   "sha256": "a96b9fc26d23e7b9b21cdb922b2c518135492d8e52eb4f174bb776264b2d0d41"
+  },
+  "Rissbilder-1-mobilenetv2": {
+   "parts": [
+    "models/Rissbilder-1-mobilenetv2-0.bin",
+    "models/Rissbilder-1-mobilenetv2-1.bin"
+   ],
+   "bytes": 26497140,
+   "sha256": "a524509e785420545b620027b88df0f35056dfa1417ed6a3b41fad0ed76b9a2b"
+  },
+  "Rissbilder-1-efficientnetb0": {
+   "parts": [
+    "models/Rissbilder-1-efficientnetb0-0.bin",
+    "models/Rissbilder-1-efficientnetb0-1.bin"
+   ],
+   "bytes": 23415006,
+   "sha256": "2a25a27bf1e4131f08a38dd79629febbbba6e0cb702743fc74818f9c67210035"
+  },
+  "Rissbilder-2-residual_pair": {
+   "parts": [
+    "models/Rissbilder-2-residual_pair-0.bin"
+   ],
+   "bytes": 1774,
+   "sha256": "5baf4366d8153787f444a6b33f0ac1af1486d3497860a06a95de10dc9ca7c6f5"
+  },
+  "Rissbilder-2-residual_single": {
+   "parts": [
+    "models/Rissbilder-2-residual_single-0.bin"
+   ],
+   "bytes": 1486,
+   "sha256": "b95f3f6f203dbd370ba15fe0a5af62b2f10e392d49560a19fe582f30f151950e"
+  },
+  "Rissbilder-2-vgg16": {
+   "parts": [
+    "models/Rissbilder-2-vgg16-0.bin",
+    "models/Rissbilder-2-vgg16-1.bin",
+    "models/Rissbilder-2-vgg16-2.bin",
+    "models/Rissbilder-2-vgg16-3.bin",
+    "models/Rissbilder-2-vgg16-4.bin"
+   ],
+   "bytes": 95004957,
+   "sha256": "630fb68b707175d0ce80daad7bf0fc28bde3b4e9f28bdb1cf38ec0bab6fb82a9"
+  },
+  "Rissbilder-2-mobilenetv2": {
+   "parts": [
+    "models/Rissbilder-2-mobilenetv2-0.bin",
+    "models/Rissbilder-2-mobilenetv2-1.bin"
+   ],
+   "bytes": 26497140,
+   "sha256": "ab7b96c85e2d48b3319404d1b21a37ca73399ea97f869850c5b430d50226effa"
+  },
+  "Rissbilder-2-efficientnetb0": {
+   "parts": [
+    "models/Rissbilder-2-efficientnetb0-0.bin",
+    "models/Rissbilder-2-efficientnetb0-1.bin"
+   ],
+   "bytes": 23415006,
+   "sha256": "89ce5c3496b3466e93d851d695b2f2aa0a666b9fc57278d5d52fd6a5987eb65f"
+  }
+ }
+}
