@@ -1,6 +1,10 @@
 # IoB2M crack inspection desk
-Note: This work is part of applied soft computing paper review:
+**Note: This work is part of applied soft computing paper review**
+
+**Camera example**
 <img width="2526" height="1424" alt="image" src="https://github.com/user-attachments/assets/561e3e9b-ce74-447d-b8fe-ea160ad51423" />
+**Image offline example**
+<img width="2392" height="1254" alt="image" src="https://github.com/user-attachments/assets/cffc4178-a36a-4b74-b9af-355e147859ba" />
 
 **[Open the crack inspection GUI](https://alimmayya.github.io/IoB2M-Field-Desk/)** · **[Open the camera view](https://alimmayya.github.io/IoB2M-Field-Desk/live.html)**
 
