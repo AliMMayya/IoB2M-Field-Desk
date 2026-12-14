@@ -33,15 +33,6 @@ The measurements panel reports crack coverage, projected area, skeleton length, 
 
 For a live view, open **Live camera** and grant camera access. Frames are processed one at a time. Speed depends on the device and selected model. A current desktop Chrome or Edge browser is a practical starting point, especially for larger models.
 
-## Publish this repository once
-
-1. Create a public GitHub repository named **IoB2M-Field-Desk** under **AliMMayya** to use the launch links above as supplied. If you use another account or repository name, change the two launch URLs at the top of this README to the address GitHub Pages gives you.
-2. Extract the distribution ZIP on your computer. In the new repository use **Add file → Upload files** (or **uploading an existing file** on an empty repository). Drag the extracted contents into the upload area and commit to **main**. At repository level you should see this README, the license and the **docs** folder. The entry page must be at **docs/index.html**. Keep all model parts, photo packs and runtime files inside their supplied folders. Each model part is at most 20 MiB.
-3. Open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose **main** and **/docs**, then **Save**.
-4. When deployment completes, choose **Visit site** in the Pages settings. Open the launch link from this README in a private browser window and wait for the first predicted mask. You can copy that Pages URL into your paper or reviewer response.
-
-If a large browser upload fails, GitHub Desktop can publish the same extracted folder structure in one commit. Future commits to the publishing folder update the site. All model files and the ONNX Runtime Web engine are included. The published GUI runs without a Python server, API key or external model host.
-
 [GitHub Pages publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Authors
