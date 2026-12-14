@@ -44,3 +44,6 @@ For a live view, open **Live camera** and grant camera access. Frames are proces
 ## Authors
 
 Ali M. Mayya and Nizar Faisal Alkayem. The authors developed the GUI with assistance from ChatGPT.
+
+## Important
+Any usage of the images or the tool should cite the repository and the paper.
