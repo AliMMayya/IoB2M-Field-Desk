@@ -1,5 +1,6 @@
 # IoB2M crack inspection desk
 Note: This work is part of applied soft computing paper review:
+<img width="2550" height="1346" alt="image" src="https://github.com/user-attachments/assets/d9f4149b-e3f6-4a5d-9af5-83e668d8a047" />
 
 **[Open the crack inspection GUI](https://alimmayya.github.io/IoB2M-Field-Desk/)** · **[Open the camera view](https://alimmayya.github.io/IoB2M-Field-Desk/live.html)**
 
@@ -37,4 +38,4 @@ For a live view, open **Live camera** and grant camera access. Frames are proces
 
 ## Authors
 
-Ali M. Mayya and Nizar Faisal Alkayem. The authors developed the GUI with assistance from ChatGPT. The third-party notices for ONNX Runtime Web and the scikit-image thinning lookup are included alongside those components.
+Ali M. Mayya and Nizar Faisal Alkayem. The authors developed the GUI with assistance from ChatGPT.
